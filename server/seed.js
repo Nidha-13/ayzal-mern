@@ -1,6 +1,6 @@
 require("dotenv").config();
 const mongoose = require("mongoose");
-const Product = require("./models/Product");
+const Product = require("./models/product");
 
 const sampleProducts = [
   { name: "Stylish Cord Set", category: "Short Tops", price: 799, image: "" },
