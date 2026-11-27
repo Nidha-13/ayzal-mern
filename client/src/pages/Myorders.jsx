@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -10,7 +11,7 @@ export default function MyOrders() {
 
   useEffect(() => {
     if (!user) return;
-    fetch("http://localhost:5000/api/orders/mine", {
+    fetch(`${API_URL}/api/orders/mine`, {
       headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
     })
       .then((res) => res.json())

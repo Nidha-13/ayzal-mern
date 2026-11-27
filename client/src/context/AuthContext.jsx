@@ -1,8 +1,9 @@
+import { API_URL } from "../config";
 import { createContext, useContext, useState } from "react";
 
 const AuthContext = createContext();
 
-const API = "http://localhost:5000/api/auth";
+const API = `${API_URL}/api/auth`;
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {

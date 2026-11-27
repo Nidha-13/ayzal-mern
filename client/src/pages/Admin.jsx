@@ -4,7 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import { API_URL } from "../config";
 
 const API = `${API_URL}/api`;
-const CATEGORIES = ["Short Tops", "Churidars", "Salwars"]; // <-- use YOUR names, same as Product.js
+const CATEGORIES = ['Salwar suits', 'Cotton kurta sets', 'co-ord sets','party wears','western','bestsellers & new arrivals']; // <-- use YOUR names, same as Product.js
 const STATUSES = ["Placed", "Confirmed", "Shipped", "Delivered", "Cancelled"];
 
 function authHeaders() {
