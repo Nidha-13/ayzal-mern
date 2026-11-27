@@ -3,6 +3,7 @@ import { useCart } from "../context/CartContext";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useState, useEffect } from "react";
+import { ShoppingCart } from "lucide-react";
 
 
 const CATEGORIES = ["All", "Salwar suits", "Cotton kurta sets", "co-ord sets","party wears","western","bestsellers & new arrivals"];
@@ -27,7 +28,10 @@ function Home() {
     <>
       <section className="hero">
         <div className="top-right">
-            <Link to="/cart">Cart ({count})</Link>
+          <Link to="/cart" className="cart-icon" aria-label="Cart">
+  <ShoppingCart size={22} />
+  {count > 0 && <span className="cart-badge">{count}</span>}
+</Link> 
   {user ? (
     <>
       <span>Hi, {user.name}</span>
