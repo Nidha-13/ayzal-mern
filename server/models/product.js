@@ -9,7 +9,7 @@ const productSchema = new mongoose.Schema(
     category: {
       type: String,
       required: true,
-      enum: ['Short Tops', 'Churidars', 'Salwars'],
+      enum: ['Salwar suits', 'Cotton kurta sets', 'co-ord sets','party wears','western','bestsellers & new arrivals'],
     },
     price: { 
       type: Number, 

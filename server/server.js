@@ -3,17 +3,24 @@ const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
 const Product = require("./models/Product");
+const { protect, adminOnly } = require("./middleware/auth");
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
-app.use("/api/products", require("./routes/productRoutes"));
 
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB connected"))
   .catch((err) => console.error("MongoDB connection error:", err.message));
+
+app.use("/api/auth", require("./routes/authRoutes"));
+app.use("/api/orders", require("./routes/orderRoutes"));
+
+app.get("/", (req, res) => {
+  res.send("Ayzal Boutique API is running");
+});
 
 app.get("/api/products", async (req, res) => {
   try {
@@ -24,7 +31,7 @@ app.get("/api/products", async (req, res) => {
   }
 });
 
-app.post("/api/products", async (req, res) => {
+app.post("/api/products", protect, adminOnly, async (req, res) => {
   try {
     const product = await Product.create(req.body);
     res.status(201).json(product);
@@ -33,11 +40,13 @@ app.post("/api/products", async (req, res) => {
   }
 });
 
-app.get("/api/products", (req, res) => {
-  res.json([
-    { id: 1, name: "stylish cord set", category: "Short Tops", price: 799 },
-    { id: 2, name: "Pakistani Churidar Set", category: "Churidars", price: 1899 }
-  ]);
+app.delete("/api/products/:id", protect, adminOnly, async (req, res) => {
+  try {
+    await Product.findByIdAndDelete(req.params.id);
+    res.json({ message: "Deleted" });
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
 });
 
 const PORT = 5000;

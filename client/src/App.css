@@ -182,8 +182,24 @@
     border-right-color: var(--border);
   }
 }
-.footer-nav {
-  display: flex;
-  gap: 24px; /* Adjust the pixel value to change the spacing */
-  align-items: center;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.card {
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+}
+
+.card-img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 8px;
 }
